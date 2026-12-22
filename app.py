@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask,request,redirect
 app = Flask(__name__)
 expenses = [{"name": "chai", "amount": 20},
             {"name":"coffee:", "amount": 30},
@@ -14,6 +14,19 @@ def home():
             total+=e['amount']
         page+=f"<h3>Total Expenses:{total}</h3>"
 
-    return page
+    page += """
+    <form action="/add" method="post">
+        <input name="name" placeholder="Expense" required>
+        <input name="amount" type="number" placeholder="Amount" required>
+        <button>Add</button>
+    </form>
+    """
 
+    return page
+@app.route("/add", methods=["POST"])
+def add():
+    name = request.form["name"]
+    amount = int(request.form["amount"])
+    expenses.append({"name": name, "amount": amount})
+    return redirect("/")
 app.run(debug=True)
