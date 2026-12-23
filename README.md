@@ -19,4 +19,4 @@ A web app to record your daily expenses and see where your money goes.
     pip install flask
     py app.py
 
-Then open http://127.0.0.1:5000 in your browser.
+**Live demo:** https://gunika.pythonanywhere.com
