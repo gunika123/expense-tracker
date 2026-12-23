@@ -41,7 +41,9 @@ def home():
     if "user_id" not in session:
         return redirect("/login")
     user_id = session["user_id"]
-    page = STYLE + "<h1>My Expense Tracker</h1><a href='/logout'>Logout</a>"
+    username = session["username"]
+    page = STYLE +f"<h1>Welcome,{escape(username)}</h1>"
+    page +=  "<h1>My Expense Tracker</h1><a href='/logout'>Logout</a>"
 
     total = 0
     query = "SELECT rowid, name, amount, category FROM expenses WHERE user_id = ?"
@@ -94,6 +96,7 @@ def login():
                 message = "Account ban gaya, ab login karo"
         elif user and check_password_hash(user[0][1], password):
             session["user_id"] = user[0][0]
+            session["username"] = username
             return redirect("/")
         else:
             message = "Galat username ya password"
