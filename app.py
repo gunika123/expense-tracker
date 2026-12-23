@@ -1,12 +1,14 @@
 from flask import Flask, request, redirect, session
 from markupsafe import escape
 from werkzeug.security import generate_password_hash, check_password_hash
+import os
 import sqlite3
 app = Flask(__name__)
-app.secret_key = "koi-bhi-lamba-random-text"
+app.secret_key = os.environ.get("SECRET_KEY", "local-test-key")
+DB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "expenses.db")
 
 def run(query, values=()):
-    con = sqlite3.connect("expenses.db")
+    con = sqlite3.connect(DB)
     rows = con.execute(query, values).fetchall()
     con.commit()
     con.close()
@@ -132,4 +134,5 @@ def delete(id):
     run("DELETE FROM expenses WHERE rowid = ? AND user_id = ?", (id, session["user_id"]))
     return redirect("/")
 
-app.run(debug=True)
+if __name__ == "__main__":
+    app.run(debug=True)
